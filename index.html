@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8ef">
+<title>Only For Saravanan ❤️</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#743047;background:linear-gradient(145deg,#fff7fa,#ffe1eb);overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:0}
+@keyframes rise{10%{opacity:.8}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1}
+.page{display:none;min-height:100svh;align-items:center;justify-content:center;padding:28px 18px}
+.page.active{display:flex}
+.card{width:min(680px,100%);padding:clamp(26px,6vw,54px) 22px;background:#ffffffd9;border:1px solid #fff;border-radius:30px;box-shadow:0 20px 60px #d34b7624;text-align:center}
+.tag{display:inline-block;background:#ffe1ea;color:#c12e61;border-radius:30px;padding:8px 16px;font-size:.8rem;font-weight:700;letter-spacing:.08em}
+.big{font-size:clamp(62px,14vw,96px);margin:12px 0;animation:pulse 1.25s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+h1{font:clamp(2.8rem,9vw,4.8rem)/1.05 Georgia,serif;color:#bd285a;margin:12px 0}
+h1 span{color:#f05b88}
+h2{font:clamp(2rem,7vw,3rem) Georgia,serif;color:#b52b59;margin:12px 0 18px}
+p{line-height:1.8}
+.intro{font-size:1.1rem;color:#875269;margin:18px auto 25px}
+button{border:0;border-radius:999px;padding:14px 27px;background:linear-gradient(135deg,#ff789c,#d92f68);color:white;font-weight:750;font-size:1rem;cursor:pointer;box-shadow:0 10px 25px #d83d702e;transition:.2s}
+button:hover{transform:translateY(-3px)}
+.photo{width:min(100%,430px);height:230px;object-fit:cover;border-radius:22px;margin:18px auto;display:block;box-shadow:0 12px 30px #b83b6426;border:5px solid white}
+.photo-small{height:190px}
+.message{font:clamp(1.08rem,3.2vw,1.28rem)/1.85 Georgia,serif;color:#794258;margin:16px auto;max-width:570px}
+.highlight{color:#d9366b;font-weight:700}
+.love-line{font-size:1.15rem;color:#c12e61;font-weight:700;margin:18px 0 25px}
+.modal{position:fixed;inset:0;background:#4b1733b8;display:none;place-items:center;padding:18px;z-index:5}
+.modal.show{display:grid}
+.modalbox{max-width:470px;width:100%;background:#fff8fb;border-radius:27px;padding:32px 24px;text-align:center;box-shadow:0 25px 80px #260b1b55;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.modalbox p{font-size:1.08rem;color:#805166}
+@media(max-width:520px){.page{padding:20px 14px}.card{border-radius:24px}.photo{height:190px}.photo-small{height:165px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+
+  <!-- PAGE 1 -->
+  <section class="page active" id="page1">
+    <div class="card">
+      <div class="tag">JUST FOR YOU, MY LOVE</div>
+      <div class="big">❤️</div>
+      <h1>Heyy <span>Saravanan!</span></h1>
+      <img class="photo photo-small"
+           src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=85"
+           alt="Beautiful romantic pink flowers">
+      
+      <button onclick="showPage(2)">Next Page 💌</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="page2">
+    <div class="card">
+      <div class="tag">A MESSAGE FROM MY HEART</div>
+      <img class="photo"
+           src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85"
+           alt="Romantic couple sharing a lovely moment">
+      <div class="big">💖</div>
+      <h2>I LOVE YOU....!</h2>
+      <div class="message">
+        
+        <br><br>
+        I choose you today, tomorrow and every day.
+      </div>
+      <div class="love-line">Only you. Always you. Forever you. 😘</div>
+      <button onclick="openSurprise()">One More Surprise 🎁</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="surprise" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+  <div class="modalbox">
+    <div class="big">💝</div>
+    <h2 id="surpriseTitle">One Last Thing…</h2>
+    <p>Enakku perfect life venam…<br><b>Un kooda irukkura life podhum.</b><br><br>
+       Love you endlessly...! 😘❤️</p>
+    <button onclick="closeSurprise()">I Love You ...! 💗</button>
+  </div>
+</div>
+
+<script>
+function showPage(pageNumber){
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  document.getElementById('page' + pageNumber).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openSurprise(){
+  document.getElementById('surprise').classList.add('show');
+}
+function closeSurprise(){
+  document.getElementById('surprise').classList.remove('show');
+}
+
+const holder=document.getElementById('hearts');
+const icons=['❤️','💕','💗','💖','♡'];
+function floatHeart(){
+  const heart=document.createElement('span');
+  heart.className='heart';
+  heart.textContent=icons[Math.floor(Math.random()*icons.length)];
+  heart.style.left=Math.random()*100+'%';
+  heart.style.fontSize=(15+Math.random()*22)+'px';
+  heart.style.animationDuration=(6+Math.random()*6)+'s';
+  holder.appendChild(heart);
+  setTimeout(()=>heart.remove(),12500);
+}
+setInterval(floatHeart,550);
+for(let i=0;i<10;i++) setTimeout(floatHeart,i*180);
+
+document.getElementById('surprise').addEventListener('click',event=>{
+  if(event.target.id==='surprise') closeSurprise();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape') closeSurprise();
+});
+</script>
+</body>
+</html>
